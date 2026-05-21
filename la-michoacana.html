@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>La Michoacana — Monterrey</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #fff8f0;
+    --dark: #1a0a00;
+    --card: #ffffff;
+    --pink: #e91e8c;
+    --pink2: #ff4db8;
+    --cyan: #00bcd4;
+    --cyan2: #26c6da;
+    --yellow: #ffb300;
+    --yellow2: #ffc733;
+    --green: #43a047;
+    --border: #f0e0d0;
+    --mid: #a07060;
+    --muted: rgba(160,112,96,0.6);
+    --text: #2d1500;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--pink);
+    box-shadow: 0 2px 20px rgba(233,30,140,0.08);
+  }
+
+  .nav-logo {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.5rem;
+    color: var(--pink);
+    letter-spacing: 1px;
+  }
+
+  .nav-logo span { color: var(--cyan); }
+
+  .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--mid); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--pink); }
+
+  .cart-nav-btn {
+    position: relative;
+    background: var(--pink); color: white; border: none;
+    padding: 0.55rem 1.3rem;
+    font-family: 'Quicksand', sans-serif; font-size: 0.85rem; font-weight: 700;
+    cursor: pointer; border-radius: 999px;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .cart-nav-btn:hover { background: var(--pink2); transform: scale(1.03); }
+
+  .cart-badge {
+    position: absolute; top: -5px; right: -5px;
+    width: 18px; height: 18px; background: var(--yellow);
+    border-radius: 50%; font-size: 0.62rem; font-weight: 900;
+    display: none; align-items: center; justify-content: center;
+    color: var(--dark); border: 2px solid white;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #fff0fa 0%, #e8faff 50%, #fffde8 100%);
+    display: flex; align-items: center;
+    padding: 7rem 2.5rem 4rem;
+    position: relative; overflow: hidden;
+  }
+
+  /* Círculos decorativos */
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(233,30,140,0.08) 0%, transparent 65%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -80px; left: 5%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,188,212,0.08) 0%, transparent 65%);
+    border-radius: 50%;
+  }
+
+  .hero-dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(233,30,140,0.06) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 620px; }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: rgba(233,30,140,0.08);
+    border: 1px solid rgba(233,30,140,0.2);
+    border-radius: 999px;
+    padding: 0.4rem 1.1rem;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--pink); margin-bottom: 1.8rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 1.05; color: var(--dark);
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .hero h1 .pink { color: var(--pink); }
+  .hero h1 .cyan { color: var(--cyan); }
+
+  .hero-sub {
+    font-size: 1rem; font-weight: 400; color: var(--mid);
+    line-height: 1.7; max-width: 420px;
+    margin: 1.2rem 0 2.2rem;
+    animation: fadeUp 0.6s ease 0.25s both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+
+  .btn-pink {
+    background: var(--pink); color: white;
+    padding: 0.9rem 2.2rem; font-weight: 700; font-size: 0.9rem;
+    text-decoration: none; border-radius: 999px;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-pink:hover { background: var(--pink2); transform: translateY(-2px); }
+
+  .btn-cyan {
+    background: var(--cyan); color: white;
+    padding: 0.9rem 2.2rem; font-weight: 700; font-size: 0.9rem;
+    text-decoration: none; border-radius: 999px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-cyan:hover { background: var(--cyan2); transform: translateY(-2px); }
+
+  /* ── BANNER ── */
+  .banner {
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    padding: 0.9rem 2rem;
+    display: flex; justify-content: center; align-items: center;
+    gap: 3rem; flex-wrap: wrap;
+  }
+
+  .banner-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.82rem; font-weight: 700; color: white;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+
+  /* ── MENÚ ── */
+  .menu-section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+  .menu-header { text-align: center; margin-bottom: 3rem; }
+
+  .section-tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--pink); margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--dark); line-height: 1.1; margin-bottom: 0.6rem;
+  }
+
+  .section-title span { color: var(--pink); }
+  .section-sub { font-size: 0.88rem; color: var(--muted); }
+
+  .cat-filters {
+    display: flex; justify-content: center;
+    gap: 0.5rem; margin-bottom: 3rem; flex-wrap: wrap;
+  }
+
+  .cat-btn {
+    padding: 0.55rem 1.3rem;
+    font-family: 'Quicksand', sans-serif; font-size: 0.82rem; font-weight: 700;
+    border: 2px solid var(--border); background: white; color: var(--mid);
+    cursor: pointer; border-radius: 999px; transition: all 0.2s;
+  }
+  .cat-btn:hover, .cat-btn.active { background: var(--pink); border-color: var(--pink); color: white; }
+
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .menu-card {
+    background: var(--card); border: 2px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(233,30,140,0.12);
+    border-color: var(--pink);
+  }
+
+  .menu-card-img {
+    height: 120px; display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem;
+  }
+
+  .bg-elote  { background: linear-gradient(135deg, #fff8e1, #ffe082); }
+  .bg-agua   { background: linear-gradient(135deg, #e3f2fd, #90caf9); }
+  .bg-nieve  { background: linear-gradient(135deg, #fce4ec, #f48fb1); }
+  .bg-snack  { background: linear-gradient(135deg, #e8f5e9, #a5d6a7); }
+
+  .menu-card-body {
+    padding: 1rem 1.2rem 1.2rem; flex: 1; display: flex; flex-direction: column;
+  }
+
+  .menu-card-cat {
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--pink); margin-bottom: 0.25rem;
+  }
+
+  .menu-card-name {
+    font-family: 'Pacifico', cursive; font-size: 1rem;
+    color: var(--dark); margin-bottom: 0.4rem; line-height: 1.3;
+  }
+
+  .menu-card-desc {
+    font-size: 0.78rem; color: var(--muted); line-height: 1.55;
+    font-weight: 400; flex: 1; margin-bottom: 1rem;
+  }
+
+  .menu-card-footer { display: flex; justify-content: space-between; align-items: center; }
+
+  .menu-price { font-family: 'Pacifico', cursive; font-size: 1.4rem; color: var(--pink); }
+  .menu-price span { font-family: 'Quicksand', sans-serif; font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+
+  .add-btn {
+    width: 36px; height: 36px; background: var(--pink); color: white;
+    border: none; border-radius: 50%; font-size: 1.3rem; font-weight: 900;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.15s; flex-shrink: 0;
+  }
+  .add-btn:hover { background: var(--pink2); transform: scale(1.12); }
+
+  .item-counter { display: none; align-items: center; gap: 0.4rem; }
+  .item-counter.visible { display: flex; }
+
+  .counter-btn {
+    width: 28px; height: 28px; background: #fce4ec;
+    border: 1px solid #f8bbd0; border-radius: 50%;
+    font-size: 0.9rem; font-weight: 900; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--pink); transition: background 0.15s;
+  }
+  .counter-btn:hover { background: #f8bbd0; }
+  .counter-num { font-weight: 800; font-size: 0.95rem; color: var(--pink); min-width: 16px; text-align: center; }
+
+  /* ── CARRITO ── */
+  .cart-overlay {
+    position: fixed; inset: 0; z-index: 300;
+    background: rgba(0,0,0,0.5); opacity: 0; pointer-events: none;
+    transition: opacity 0.3s; backdrop-filter: blur(4px);
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-sidebar {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: 380px; max-width: 100vw; background: white;
+    border-left: 2px solid var(--pink); z-index: 301;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    display: flex; flex-direction: column;
+    box-shadow: -8px 0 40px rgba(233,30,140,0.15);
+  }
+  .cart-sidebar.open { transform: translateX(0); }
+
+  .cart-header {
+    padding: 1.5rem; border-bottom: 2px solid var(--pink);
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(135deg, var(--pink), var(--cyan));
+  }
+
+  .cart-title { font-family: 'Pacifico', cursive; font-size: 1.2rem; color: white; }
+
+  .cart-close {
+    background: rgba(255,255,255,0.2); border: none; color: white;
+    width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+    font-size: 0.9rem; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .cart-close:hover { background: rgba(255,255,255,0.35); }
+
+  .cart-items { flex: 1; overflow-y: auto; padding: 1rem; }
+
+  .cart-empty { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+  .cart-empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .cart-empty p { font-size: 0.88rem; line-height: 1.6; }
+
+  .cart-item {
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 0.8rem 0; border-bottom: 1px solid var(--border);
+  }
+
+  .cart-item-icon {
+    width: 44px; height: 44px; background: #fce4ec;
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 700; font-size: 0.88rem; color: var(--dark); margin-bottom: 0.15rem; }
+  .cart-item-price { font-size: 0.75rem; color: var(--pink); font-weight: 600; }
+
+  .cart-item-controls { display: flex; align-items: center; gap: 0.4rem; }
+
+  .cart-minus, .cart-plus {
+    width: 24px; height: 24px; background: #fce4ec;
+    border: 1px solid #f8bbd0; border-radius: 50%; cursor: pointer;
+    font-size: 0.85rem; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--pink); transition: background 0.15s;
+  }
+  .cart-minus:hover { background: #f8bbd0; }
+  .cart-plus:hover { background: #f8bbd0; }
+  .cart-qty { font-weight: 800; font-size: 0.9rem; min-width: 18px; text-align: center; color: var(--pink); }
+
+  .cart-footer { padding: 1.2rem 1.5rem; border-top: 2px solid var(--border); background: var(--bg); }
+
+  .cart-total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  .cart-total-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  .cart-total-price { font-family: 'Pacifico', cursive; font-size: 2rem; color: var(--pink); }
+
+  .entrega-toggle { display: flex; gap: 0.5rem; margin-bottom: 0.9rem; }
+  .entrega-btn {
+    flex: 1; padding: 0.6rem; border-radius: 999px;
+    border: 2px solid var(--border); background: white;
+    color: var(--muted); font-family: 'Quicksand', sans-serif;
+    font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.2s; text-align: center;
+  }
+  .entrega-btn.active { background: #fce4ec; border-color: var(--pink); color: var(--pink); }
+
+  .domicilio-fields { display: none; flex-direction: column; gap: 0.5rem; margin-bottom: 0.9rem; }
+  .domicilio-fields.visible { display: flex; }
+
+  .domicilio-input {
+    width: 100%; background: white; border: 2px solid var(--border);
+    border-radius: 10px; padding: 0.65rem 0.9rem;
+    font-size: 0.82rem; color: var(--text);
+    font-family: 'Quicksand', sans-serif; outline: none; transition: border-color 0.2s;
+  }
+  .domicilio-input::placeholder { color: var(--muted); }
+  .domicilio-input:focus { border-color: var(--pink); }
+
+  .envio-tag {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem; color: var(--muted); padding: 0.5rem 0.8rem;
+    background: #fce4ec; border-radius: 8px;
+  }
+  .envio-tag span { color: var(--pink); font-weight: 700; }
+
+  .cart-note {
+    width: 100%; background: white; border: 2px solid var(--border);
+    border-radius: 10px; padding: 0.7rem 0.9rem; font-size: 0.82rem;
+    color: var(--text); font-family: 'Quicksand', sans-serif;
+    resize: none; outline: none; margin-bottom: 1rem; transition: border-color 0.2s;
+  }
+  .cart-note::placeholder { color: var(--muted); }
+  .cart-note:focus { border-color: var(--pink); }
+
+  .wa-order-btn {
+    width: 100%; background: #25D366; color: white; border: none;
+    padding: 1rem; font-family: 'Quicksand', sans-serif; font-size: 0.95rem; font-weight: 700;
+    cursor: pointer; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .wa-order-btn:hover { background: #1ea855; transform: translateY(-1px); }
+  .wa-order-btn:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; transform: none; }
+
+  /* ── INFO ── */
+  .info-bar {
+    background: linear-gradient(135deg, #fff0fa, #e8faff);
+    border-top: 2px solid var(--pink); border-bottom: 2px solid var(--cyan);
+    padding: 3.5rem 2.5rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem; max-width: 1000px; margin: 0 auto;
+  }
+
+  .info-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+  .info-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--pink); margin-bottom: 0.3rem; }
+  .info-val { font-family: 'Pacifico', cursive; font-size: 1rem; color: var(--dark); line-height: 1.3; }
+  .info-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); padding: 2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    border-top: 3px solid var(--pink);
+  }
+
+  .footer-logo { font-family: 'Pacifico', cursive; font-size: 1.3rem; color: var(--pink); }
+  .footer-logo span { color: var(--cyan); }
+  .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+  .footer-badge { font-size: 0.72rem; color: rgba(255,255,255,0.3); }
+  .footer-badge span { color: var(--yellow2); font-weight: 700; }
+
+  .wa-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 150;
+    width: 54px; height: 54px; background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; text-decoration: none;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+    animation: floatAnim 2.5s ease-in-out infinite;
+  }
+
+  @keyframes floatAnim { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  @media(max-width:768px){
+    nav{padding:0.9rem 1.2rem}
+    .nav-links{display:none}
+    .hero{padding:6rem 1.2rem 3rem}
+    .menu-section{padding:3rem 1.2rem}
+    .cart-sidebar{width:100vw}
+    footer{flex-direction:column;text-align:center;padding:1.5rem 1.2rem}
+    .info-bar{padding:2.5rem 1.2rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">La <span>Michoacana</span> 🍦</div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#menu">Menú</a></li>
+      <li><a href="#info">Ubicación</a></li>
+    </ul>
+    <button class="cart-nav-btn" onclick="toggleCart()">
+      🛒 Mi pedido
+      <span class="cart-badge" id="cart-badge">0</span>
+    </button>
+  </div>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div class="hero-tag">🍦 Monterrey · El sabor de siempre</div>
+    <h1>
+      <span class="pink">La</span><br/>
+      <span class="cyan">Michoacana</span>
+    </h1>
+    <p class="hero-sub">Nieves artesanales, elotes preparados, aguas frescas y snacks. El antojo perfecto para cualquier hora.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-pink">🍦 Ver menú</a>
+      <a href="https://wa.me/528132341722" class="btn-cyan" target="_blank">💬 WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<div class="banner">
+  <div class="banner-item">🍦 Nieves artesanales</div>
+  <div class="banner-item">🌽 Elotes al momento</div>
+  <div class="banner-item">🥤 Aguas naturales</div>
+  <div class="banner-item">📲 Pide por WhatsApp</div>
+</div>
+
+<section id="menu">
+  <div class="menu-section">
+    <div class="menu-header">
+      <div class="section-tag">Todo rico, todo fresco</div>
+      <h2 class="section-title">Nuestro <span>Menú</span></h2>
+      <p class="section-sub">Agrega al carrito y envía tu pedido por WhatsApp.</p>
+    </div>
+
+    <div class="cat-filters">
+      <button class="cat-btn active" onclick="filterCat('all',this)">Todo</button>
+      <button class="cat-btn" onclick="filterCat('elote',this)">🌽 Elotes</button>
+      <button class="cat-btn" onclick="filterCat('nieve',this)">🍦 Nieves</button>
+      <button class="cat-btn" onclick="filterCat('agua',this)">🥤 Aguas</button>
+      <button class="cat-btn" onclick="filterCat('snack',this)">🍿 Snacks</button>
+    </div>
+
+    <div class="menu-grid" id="menu-grid"></div>
+  </div>
+</section>
+
+<div id="info">
+  <div class="info-bar">
+    <div class="info-item">
+      <div class="info-icon">📍</div>
+      <div class="info-label">Dirección</div>
+      <div class="info-val">Monterrey, N.L.</div>
+      <div class="info-sub">Pregunta ubicación exacta en WhatsApp</div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">🕐</div>
+      <div class="info-label">Horario</div>
+      <div class="info-val">Todos los días</div>
+      <div class="info-sub">10:00 – 21:00</div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📲</div>
+      <div class="info-label">WhatsApp</div>
+      <div class="info-val">813 234 1722</div>
+      <div class="info-sub">Respondemos rápido</div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">✉️</div>
+      <div class="info-label">Correo</div>
+      <div class="info-val">forj4.digit4l</div>
+      <div class="info-sub">@gmail.com</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">La <span>Michoacana</span> 🍦</div>
+  <p class="footer-copy">© 2024 La Michoacana · Todos los derechos reservados</p>
+  <div class="footer-badge">Diseñado por <span>Forja Digital</span></div>
+</footer>
+
+<a href="https://wa.me/528132341722" class="wa-float" target="_blank">💬</a>
+
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <div class="cart-title">🛒 Tu pedido</div>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🍦</div>
+      <p>Tu carrito está vacío.<br/>Agrega algo del menú.</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cart-total">$0</span>
+    </div>
+    <div class="entrega-toggle">
+      <button class="entrega-btn active" id="btn-recoger" onclick="setEntrega('recoger')">🏪 Recoger</button>
+      <button class="entrega-btn" id="btn-domicilio" onclick="setEntrega('domicilio')">🚚 Domicilio</button>
+    </div>
+    <div class="domicilio-fields" id="domicilio-fields">
+      <input class="domicilio-input" id="domicilio-dir" type="text" placeholder="📍 Dirección completa"/>
+      <input class="domicilio-input" id="domicilio-ref" type="text" placeholder="🏠 Referencia"/>
+      <div class="envio-tag"><span>Costo de envío</span><span>$30 MXN</span></div>
+    </div>
+    <textarea class="cart-note" id="cart-note" rows="2" placeholder="¿Alguna nota? (sin chile, extra limón...)"></textarea>
+    <button class="wa-order-btn" id="wa-btn" onclick="sendWhatsApp()" disabled>
+      💬 Enviar pedido por WhatsApp
+    </button>
+  </div>
+</div>
+
+<script>
+const WA = '528132341722';
+const COSTO_ENVIO = 30;
+let entrega = 'recoger';
+let cart = {};
+let currentCat = 'all';
+
+const platillos = [
+  // ELOTES
+  { id:1,  cat:'elote', emoji:'🌽', nombre:'Elote en Vaso',       desc:'Elote desgranado con mayonesa, queso, chile piquín y limón. El clásico.', precio:35, bg:'bg-elote' },
+  { id:2,  cat:'elote', emoji:'🌽', nombre:'Elote con Todo',      desc:'Elote en vaso con mayonesa, crema, queso, chile, limón y chamoy.',        precio:45, bg:'bg-elote' },
+  { id:3,  cat:'elote', emoji:'🌽', nombre:'Elote Asado',         desc:'Elote entero asado a las brasas con mantequilla y chile piquín.',          precio:30, bg:'bg-elote' },
+  { id:4,  cat:'elote', emoji:'🫙', nombre:'Esquite Especial',    desc:'Esquite caliente con epazote, chile, limón, mayonesa y queso cotija.',     precio:40, bg:'bg-elote' },
+  // NIEVES
+  { id:5,  cat:'nieve', emoji:'🍦', nombre:'Nieve Artesanal',     desc:'Bola de nieve artesanal. Sabores: fresa, mango, limón, vainilla o coco.',  precio:20, bg:'bg-nieve' },
+  { id:6,  cat:'nieve', emoji:'🍨', nombre:'Copa de Nieve',       desc:'2 bolas de nieve con tu elección de sabores y granola.',                  precio:45, bg:'bg-nieve' },
+  { id:7,  cat:'nieve', emoji:'🍧', nombre:'Raspado',             desc:'Raspado artesanal con jugo natural. Tamarindo, mango o fresa con chamoy.', precio:30, bg:'bg-nieve' },
+  { id:8,  cat:'nieve', emoji:'🍡', nombre:'Paleta Artesanal',    desc:'Paleta de fruta natural o de leche. 15 sabores disponibles.',              precio:18, bg:'bg-nieve' },
+  // AGUAS
+  { id:9,  cat:'agua',  emoji:'🥤', nombre:'Agua Fresca',         desc:'Vaso grande de agua fresca. Jamaica, horchata, tamarindo o limón.',        precio:20, bg:'bg-agua'  },
+  { id:10, cat:'agua',  emoji:'🧃', nombre:'Agua de Frutas',      desc:'Agua preparada con fruta natural del día. Preguntar sabor disponible.',    precio:25, bg:'bg-agua'  },
+  { id:11, cat:'agua',  emoji:'🥭', nombre:'Mangonada',           desc:'Mango con chamoy, chile piquín, limón y tamarindo. La favorita.',          precio:45, bg:'bg-agua'  },
+  { id:12, cat:'agua',  emoji:'🍋', nombre:'Limonada Especial',   desc:'Limonada natural con menta y un toque de jengibre. Muy refrescante.',      precio:30, bg:'bg-agua'  },
+  // SNACKS
+  { id:13, cat:'snack', emoji:'🍿', nombre:'Tostilocos',          desc:'Tostitos con pepino, jícama, chamoy, chile y limón. El antojo perfecto.',  precio:35, bg:'bg-snack' },
+  { id:14, cat:'snack', emoji:'🥒', nombre:'Pepino Preparado',    desc:'Pepino con limón, sal, chile piquín y chamoy. Fresco y picosito.',         precio:20, bg:'bg-snack' },
+  { id:15, cat:'snack', emoji:'🍭', nombre:'Jícama con Chile',    desc:'Jícama en palitos con chile, limón y chamoy. Snack saludable y rico.',     precio:25, bg:'bg-snack' },
+  { id:16, cat:'snack', emoji:'🌶️', nombre:'Cacahuates Enchilados',desc:'Cacahuates tostados con chile de árbol, limón y sal de mar.',             precio:20, bg:'bg-snack' },
+];
+
+function catLabel(cat){ return {elote:'Elote',nieve:'Nieve',agua:'Agua',snack:'Snack'}[cat]; }
+
+function setEntrega(tipo) {
+  entrega = tipo;
+  document.getElementById('btn-recoger').classList.toggle('active', tipo==='recoger');
+  document.getElementById('btn-domicilio').classList.toggle('active', tipo==='domicilio');
+  document.getElementById('domicilio-fields').classList.toggle('visible', tipo==='domicilio');
+  updateCartUI();
+}
+
+function renderMenu() {
+  const list = currentCat==='all' ? platillos : platillos.filter(p=>p.cat===currentCat);
+  document.getElementById('menu-grid').innerHTML = list.map(p => {
+    const qty = cart[p.id]||0;
+    return `
+    <div class="menu-card">
+      <div class="menu-card-img ${p.bg}">${p.emoji}</div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">${catLabel(p.cat)}</div>
+        <div class="menu-card-name">${p.nombre}</div>
+        <div class="menu-card-desc">${p.desc}</div>
+        <div class="menu-card-footer">
+          <div class="menu-price">$${p.precio} <span>MXN</span></div>
+          <div class="item-counter ${qty>0?'visible':''}" id="counter-${p.id}">
+            <button class="counter-btn" onclick="changeQty(${p.id},-1)">−</button>
+            <span class="counter-num" id="qty-${p.id}">${qty}</span>
+            <button class="counter-btn" onclick="changeQty(${p.id},1)">+</button>
+          </div>
+          <button class="add-btn" onclick="addToCart(${p.id})" style="${qty>0?'display:none':''}">+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterCat(cat,btn){
+  currentCat=cat;
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu();
+}
+
+function addToCart(id){ cart[id]=1; updateCartUI(); renderMenu(); }
+function changeQty(id,delta){ cart[id]=(cart[id]||0)+delta; if(cart[id]<=0)delete cart[id]; updateCartUI(); renderMenu(); }
+
+function updateCartUI(){
+  const subtotal=Object.entries(cart).reduce((s,[id,q])=>{const p=platillos.find(p=>p.id==id);return s+(p?p.precio*q:0);},0);
+  const envio=entrega==='domicilio'?COSTO_ENVIO:0;
+  const total=subtotal+envio;
+  const count=Object.values(cart).reduce((s,q)=>s+q,0);
+  const badge=document.getElementById('cart-badge');
+  badge.textContent=count; badge.style.display=count>0?'flex':'none';
+  document.getElementById('cart-total').textContent=`$${total}`;
+  document.getElementById('wa-btn').disabled=count===0;
+  const container=document.getElementById('cart-items');
+  if(count===0){container.innerHTML=`<div class="cart-empty"><div class="cart-empty-icon">🍦</div><p>Tu carrito está vacío.<br/>Agrega algo del menú.</p></div>`;return;}
+  container.innerHTML=Object.entries(cart).map(([id,qty])=>{
+    const p=platillos.find(p=>p.id==id);if(!p)return'';
+    return `<div class="cart-item">
+      <div class="cart-item-icon">${p.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${p.nombre}</div>
+        <div class="cart-item-price">$${p.precio} c/u · Subtotal $${p.precio*qty}</div>
+      </div>
+      <div class="cart-item-controls">
+        <button class="cart-minus" onclick="changeQty(${p.id},-1)">−</button>
+        <span class="cart-qty">${qty}</span>
+        <button class="cart-plus" onclick="changeQty(${p.id},1)">+</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCart(){
+  document.getElementById('cart-sidebar').classList.toggle('open');
+  document.getElementById('cart-overlay').classList.toggle('open');
+}
+
+function sendWhatsApp(){
+  const nota=document.getElementById('cart-note').value.trim();
+  const dir=document.getElementById('domicilio-dir')?.value.trim()||'';
+  const ref=document.getElementById('domicilio-ref')?.value.trim()||'';
+  if(entrega==='domicilio'&&!dir){
+    document.getElementById('domicilio-dir').style.borderColor='#e74c3c';
+    setTimeout(()=>document.getElementById('domicilio-dir').style.borderColor='',2000);
+    return;
+  }
+  const subtotal=Object.entries(cart).reduce((s,[id,q])=>{const p=platillos.find(p=>p.id==id);return s+(p?p.precio*q:0);},0);
+  const envio=entrega==='domicilio'?COSTO_ENVIO:0;
+  const total=subtotal+envio;
+  let msg='🍦 *Pedido — La Michoacana*\n\n';
+  Object.entries(cart).forEach(([id,qty])=>{const p=platillos.find(p=>p.id==id);if(p)msg+=`• ${qty}x ${p.nombre} — $${p.precio*qty}\n`;});
+  msg+=`\n*Subtotal: $${subtotal} MXN*`;
+  if(entrega==='domicilio'){msg+=`\n*Envío: $${envio} MXN*\n*Total: $${total} MXN*\n\n🚚 *Entrega a domicilio*\n📍 ${dir}`;if(ref)msg+=`\n🏠 Ref: ${ref}`;}
+  else{msg+=`\n*Total: $${total} MXN*\n\n🏪 *Paso a recoger en local*`;}
+  if(nota)msg+=`\n\n📝 Nota: ${nota}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+renderMenu();
+</script>
+</body>
+</html>
